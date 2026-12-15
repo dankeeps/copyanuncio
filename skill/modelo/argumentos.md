@@ -49,6 +49,13 @@ Como cada anúncio explica a causa do problema ou o porquê da solução. O meca
 | Argumento | Como aparece | Anúncios |
 |---|---|---|
 
+## Curiosidade
+
+Como os concorrentes criam curiosidade sem entregar: "as 3 palavras", "um truque de 10 segundos", um nome, um número. Serve de modelo de **como** falar; o elemento de curiosidade **da nossa oferta** vem da VSL e fica em `oferta.md`.
+
+| Elemento | Como aparece | Anúncios |
+|---|---|---|
+
 ## Ganchos
 
 A primeira frase de cada anúncio.

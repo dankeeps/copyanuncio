@@ -117,6 +117,9 @@ def cmd_status(pasta):
         print("Narrativas:", " · ".join(f"{k} ({v})" for k, v in nar.most_common()))
     if fmt:
         print("Formatos:", " · ".join(f"{k} ({v})" for k, v in fmt.most_common()))
+    of = os.path.join(pasta, "oferta.md")
+    lida = os.path.exists(of) and frontmatter(of)[0].get("vsl_lida") == "true"
+    print(f"VSL da oferta: {'lida (oferta.md preenchido)' if lida else 'ainda não lida'}")
     print(f"Anúncios criados: {len(criados(pasta))}")
 
 
@@ -175,6 +178,11 @@ def cmd_sortear(pasta, do_mercado=False):
     a = [x for x in anuncios(pasta) if x.get("analisado") == "true" and x.get("narrativa")]
     if not a:
         print("Nenhum anúncio analisado ainda. Analise os anúncios antes de criar.")
+        sys.exit(1)
+    of = os.path.join(pasta, "oferta.md")
+    if not os.path.exists(of) or frontmatter(of)[0].get("vsl_lida") != "true":
+        print("A VSL da oferta ainda não foi lida: o mecanismo e a curiosidade saem dela. "
+              "Coloque a VSL em vsl/ e preencha oferta.md antes de criar.")
         sys.exit(1)
     feitos = {(x.get("base"), x.get("formato")) for x in criados(pasta)}
     if do_mercado:

@@ -12,6 +12,10 @@ que conta como concorrente):
 Não repete anúncio: o mesmo arquivo (mesmo conteúdo) ou o mesmo texto (90% igual a
 um anúncio que já está na pasta) vira "cópia" e não ganha número novo.
 
+VSL em vídeo ou áudio:  python transcrever.py "<pasta da oferta>" --vsl
+  transcreve cada vídeo de vsl/ para vsl/<nome>.md (com minutagem a cada ~30 s) e
+  apaga o vídeo.
+
 Modelo: large-v3-turbo. Para trocar: COPYANUNCIO_MODELO=small python transcrever.py ...
 Para guardar os vídeos: --manter-video
 """
@@ -113,12 +117,56 @@ def anotar_copia(pasta_anuncios, original, arquivo, origem):
     open(p, "w", encoding="utf-8").write(s)
 
 
+def transcrever_vsl(pasta, manter):
+    vsl = os.path.join(pasta, "vsl")
+    os.makedirs(vsl, exist_ok=True)
+    fila = [a for a in sorted(os.listdir(vsl)) if os.path.splitext(a)[1].lower() in EXT]
+    if not fila:
+        print("Nenhum vídeo ou áudio em vsl/.")
+        return
+    modelo = None
+    for a in fila:
+        caminho = os.path.join(vsl, a)
+        if modelo is None:
+            print("Carregando o Whisper (a primeira vez baixa o modelo)...", flush=True)
+            modelo = carregar_modelo()
+        dur = duracao(caminho)
+        segs, _ = modelo.transcribe(caminho, language="pt", beam_size=5, vad_filter=True,
+                                    condition_on_previous_text=False)
+        blocos, atual, inicio = [], [], 0.0
+        for sg in segs:
+            if not atual:
+                inicio = sg.start
+            atual.append(sg.text.strip())
+            if sg.end - inicio >= 30:
+                blocos.append((inicio, " ".join(atual)))
+                atual = []
+        if atual:
+            blocos.append((inicio, " ".join(atual)))
+        blocos = [(t, re.sub(r"\s+", " ", x)) for t, x in blocos]
+        corpo = "\n\n".join(f"[{int(t // 60):02d}:{int(t % 60):02d}] {x}" for t, x in blocos)
+        texto = " ".join(x for _, x in blocos)
+        saida = os.path.join(vsl, os.path.splitext(a)[0] + ".md")
+        open(saida, "w", encoding="utf-8").write(
+            f"---\narquivo: \"{a}\"\nduracao_s: {round(dur)}\ncaracteres: {len(texto)}\n---\n\n"
+            f"# VSL — transcrição\n\n{corpo or '(sem fala)'}\n")
+        if not manter:
+            os.remove(caminho)
+        print(f"vsl    {a}  {round(dur) // 60} min  {len(texto)} caracteres  -> {os.path.basename(saida)}", flush=True)
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
     pasta = os.path.abspath(os.path.expanduser(sys.argv[1]))
     manter = "--manter-video" in sys.argv
+    if "--vsl" in sys.argv:
+        if shutil.which("ffmpeg") is None:
+            print("Falta o ffmpeg. No Mac: brew install ffmpeg")
+            sys.exit(1)
+        transcrever_vsl(pasta, manter)
+        return
     entrada = os.path.join(pasta, "entrada")
     anuncios = os.path.join(pasta, "anuncios")
     os.makedirs(anuncios, exist_ok=True)

@@ -3,7 +3,7 @@
     python nova_oferta.py "<onde criar>" "<Nome da oferta>"
 
 Cria <onde criar>/Copy Anúncio/ com LEIA-ME.md, minhas-narrativas/, meus-formatos/
-e a pasta da oferta com oferta.md, argumentos.md, entrada/concorrentes, entrada/meus,
+e a pasta da oferta com vsl/, oferta.md, argumentos.md, entrada/concorrentes, entrada/meus,
 anuncios/ e criados/. O que já existe fica como está.
 """
 import os
@@ -29,7 +29,7 @@ def main():
     pasta = os.path.join(raiz, oferta)
     for d in ("minhas-narrativas", "meus-formatos"):
         os.makedirs(os.path.join(raiz, d), exist_ok=True)
-    for d in ("entrada/concorrentes", "entrada/meus", "anuncios", "criados"):
+    for d in ("vsl", "entrada/concorrentes", "entrada/meus", "anuncios", "criados"):
         os.makedirs(os.path.join(pasta, d), exist_ok=True)
     copiar_modelo("LEIA-ME.md", os.path.join(raiz, "LEIA-ME.md"), oferta)
     copiar_modelo("oferta.md", os.path.join(pasta, "oferta.md"), oferta)

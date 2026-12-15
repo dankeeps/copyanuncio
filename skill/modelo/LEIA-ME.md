@@ -8,7 +8,8 @@ Copy Anúncio/
   minhas-narrativas/    narrativas que você criar (valem para todas as ofertas)
   meus-formatos/        formatos que você criar (valem para todas as ofertas)
   <Nome da oferta>/
-    oferta.md           o que é a oferta e o mecanismo dela
+    vsl/                coloque aqui a VSL da oferta (texto, documento ou vídeo)
+    oferta.md           o que a skill tirou da VSL: promessa, mecanismo, curiosidade, provas
     entrada/
       concorrentes/     arraste aqui os vídeos dos concorrentes
       meus/             arraste aqui os seus vídeos
