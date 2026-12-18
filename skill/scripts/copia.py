@@ -17,8 +17,12 @@
         nos últimos anúncios criados, para não repetir
 
     python copia.py sortear "<pasta da oferta>" [--formato-do-mercado]
+                            [--narrativa "<nome>"] [--formato "<nome>"]
         sorteia a combinação: anúncio base (a narrativa dele), formato e CTA,
-        sem repetir combinação já criada
+        sem repetir combinação já criada. Com --narrativa, a base sai só dos
+        anúncios com essa narrativa (se não houver, fica sem base e o alvo é a
+        média da oferta). Com --formato, o formato fica fixo. Mostra também os
+        elementos da oferta usados nos últimos criados, para variar.
 """
 import json
 import os
@@ -174,39 +178,52 @@ def cmd_ctas(pasta):
         print(f"  - {k}")
 
 
-def cmd_sortear(pasta, do_mercado=False):
+def cmd_sortear(pasta, do_mercado=False, narrativa=None, formato_fixo=None):
     a = [x for x in anuncios(pasta) if x.get("analisado") == "true" and x.get("narrativa")]
-    if not a:
-        print("Nenhum anúncio analisado ainda. Analise os anúncios antes de criar.")
-        sys.exit(1)
     of = os.path.join(pasta, "oferta.md")
     if not os.path.exists(of) or frontmatter(of)[0].get("vsl_lida") != "true":
-        print("A VSL da oferta ainda não foi lida: o mecanismo e a curiosidade saem dela. "
+        print("A VSL da oferta ainda não foi lida: o mecanismo e os elementos da oferta saem dela. "
               "Coloque a VSL em vsl/ e preencha oferta.md antes de criar.")
         sys.exit(1)
+    if not a and not narrativa:
+        print("Nenhum anúncio analisado ainda. Analise os anúncios antes de criar.")
+        sys.exit(1)
+    if narrativa:
+        a = [x for x in a if x.get("narrativa", "").lower() == narrativa.lower()]
     feitos = {(x.get("base"), x.get("formato")) for x in criados(pasta)}
-    if do_mercado:
-        formatos = sorted({f.strip() for x in a for f in x.get("formato", "").split("+") if f.strip()})
+    if formato_fixo:
+        formatos = [formato_fixo]
+    elif do_mercado:
+        formatos = sorted({f.strip() for x in anuncios(pasta) for f in x.get("formato", "").split("+") if f.strip()})
     else:
         formatos = lista_formatos(pasta)
-    # anúncios com mais cópias (mais escalados) têm mais chance de ser a base
-    pesos = [1 + num(x.get("copias")) + (1 if x.get("origem") == "concorrente" else 0) for x in a]
-    for _ in range(200):
-        base = random.choices(a, weights=pesos)[0]
+    base = None
+    if a:
+        # anúncios com mais cópias (mais escalados) têm mais chance de ser a base
+        pesos = [1 + num(x.get("copias")) + (1 if x.get("origem") == "concorrente" else 0) for x in a]
+        for _ in range(200):
+            base = random.choices(a, weights=pesos)[0]
+            formato = random.choice(formatos)
+            if (base["id"], formato) not in feitos:
+                break
+        alvo = num(base.get("caracteres"))
+    else:
         formato = random.choice(formatos)
-        if (base["id"], formato) not in feitos:
-            break
+        todos = [num(x.get("caracteres")) for x in anuncios(pasta) if num(x.get("caracteres")) > 0]
+        alvo = round(sum(todos) / len(todos)) if todos else 0
     mercado, usadas = ctas_de(pasta)
     livres = [c for c, _ in mercado.most_common() if c not in usadas[-5:]] or [c for c, _ in mercado.most_common()]
-    alvo = num(base.get("caracteres"))
+    elementos = [x.get("elemento") or x.get("curiosidade") for x in criados(pasta)]
     print(json.dumps({
-        "anuncio_base": base["id"],
-        "narrativa": base.get("narrativa"),
-        "formato_do_anuncio_base": base.get("formato"),
+        "anuncio_base": base["id"] if base else None,
+        "narrativa": base.get("narrativa") if base else narrativa,
+        "formato_do_anuncio_base": base.get("formato") if base else None,
         "formato_sorteado": formato,
         "alvo_caracteres": alvo,
         "faixa": [round(alvo * (1 - TOLERANCIA)), round(alvo * (1 + TOLERANCIA))],
         "ctas_sugeridas": livres[:3],
+        "elementos_usados_nos_ultimos_5": [e for e in elementos[-5:] if e],
+        "aviso": None if base else "nenhum anúncio analisado tem essa narrativa: siga as batidas da nota da narrativa; alvo = média da oferta",
     }, ensure_ascii=False, indent=1))
 
 
@@ -229,7 +246,7 @@ def main():
     elif cmd == "ctas":
         cmd_ctas(alvo_arg)
     elif cmd == "sortear":
-        cmd_sortear(alvo_arg, "--formato-do-mercado" in resto)
+        cmd_sortear(alvo_arg, "--formato-do-mercado" in resto, opc("--narrativa"), opc("--formato"))
     else:
         print(__doc__)
         sys.exit(1)

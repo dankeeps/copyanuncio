@@ -5,7 +5,7 @@ vsl_lida: false
 
 # {{OFERTA}}
 
-Tudo aqui sai da **VSL da oferta** (pasta `vsl/`), com a frase do jeito que está na VSL. Nada inventado. É daqui que vêm o mecanismo e a curiosidade de todo anúncio criado; dos concorrentes vêm a narrativa, o formato e os argumentos de mercado.
+Tudo aqui sai da **VSL da oferta** (pasta `vsl/`), com a frase do jeito que está na VSL. Nada inventado. É daqui que vêm o mecanismo, a promessa e os elementos da oferta de todo anúncio criado; dos concorrentes vêm a narrativa, o formato e os argumentos de mercado.
 
 **Produto:** 
 **Público:** 
@@ -32,11 +32,13 @@ O porquê de a solução funcionar, com o nome que a VSL dá a ela (ex.: "o prot
 | Mecanismo | Como está na VSL |
 |---|---|
 
-## Elementos de curiosidade
+## Elementos da oferta
 
-O que a VSL **nomeia e não entrega de cara**, e que puxa a pessoa para assistir: "as 3 palavras", "o ingrediente de 7 segundos", "o erro que 9 em cada 10 cometem", um nome próprio, um número, um lugar. No anúncio, eles aparecem **sem revelar o que são**.
+Tudo o que a VSL **apresenta com nome**: o truque ("o truque do limão"), o ingrediente, o ritual, o método, "as 3 palavras", "o erro que 9 em cada 10 cometem", um número, um lugar, uma descoberta. É o que deixa o anúncio **nosso**: os concorrentes não têm.
 
-| Elemento | Como está na VSL | O que é (só para a skill, nunca no anúncio) |
+No anúncio, o elemento aparece **com o nome exato da VSL** e **sem revelar como se faz**: o anúncio abre, a VSL fecha.
+
+| Elemento (nome exato) | Como está na VSL | O que é de verdade (só para a skill, nunca no anúncio) |
 |---|---|---|
 
 ## Provas próprias

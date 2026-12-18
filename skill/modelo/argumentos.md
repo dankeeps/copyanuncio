@@ -42,6 +42,13 @@ O que o público acredita (certo ou errado) e que o anúncio usa ou quebra.
 | Argumento | Como aparece | Anúncios |
 |---|---|---|
 
+## Objeções
+
+A dúvida que trava a compra, e como o anúncio derruba ("mas eu não tenho tempo" → "são 5 minutos").
+
+| Argumento | Como aparece | Anúncios |
+|---|---|---|
+
 ## Mecanismos
 
 Como cada anúncio explica a causa do problema ou o porquê da solução. O mecanismo **da nossa oferta** fica em `oferta.md`; aqui é o que o mercado fala.
@@ -51,7 +58,7 @@ Como cada anúncio explica a causa do problema ou o porquê da solução. O meca
 
 ## Curiosidade
 
-Como os concorrentes criam curiosidade sem entregar: "as 3 palavras", "um truque de 10 segundos", um nome, um número. Serve de modelo de **como** falar; o elemento de curiosidade **da nossa oferta** vem da VSL e fica em `oferta.md`.
+Como os concorrentes nomeiam o que vendem e criam curiosidade sem entregar: "as 3 palavras", "um truque de 10 segundos", um nome, um número. Serve de modelo de **como** falar; os elementos **da nossa oferta** ("o truque do limão") vêm da VSL e ficam em `oferta.md`.
 
 | Elemento | Como aparece | Anúncios |
 |---|---|---|

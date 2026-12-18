@@ -7,9 +7,9 @@ Copy Anúncio/
   LEIA-ME.md            este arquivo
   minhas-narrativas/    narrativas que você criar (valem para todas as ofertas)
   meus-formatos/        formatos que você criar (valem para todas as ofertas)
-  <Nome da oferta>/
+  <Projeto (a oferta)>/
     vsl/                coloque aqui a VSL da oferta (texto, documento ou vídeo)
-    oferta.md           o que a skill tirou da VSL: promessa, mecanismo, curiosidade, provas
+    oferta.md           o que a skill tirou da VSL: promessa, mecanismo, elementos da oferta, provas
     entrada/
       concorrentes/     arraste aqui os vídeos dos concorrentes
       meus/             arraste aqui os seus vídeos
@@ -18,6 +18,6 @@ Copy Anúncio/
     criados/            os anúncios que a skill escreveu
 ```
 
-As 31 narrativas e os 53 formatos validados ficam dentro da própria skill e chegam atualizados quando você reinstala.
+Os tipos de argumento, as 31 narrativas e os 53 formatos validados ficam dentro da própria skill e chegam atualizados quando você reinstala.
 
 Como usar: no Claude Code, digite `/copyanuncio`.
